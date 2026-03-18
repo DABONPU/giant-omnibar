@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Giant Omnibar",
+  "version": "1.0.0",
+  "description": "Alfred-style giant omnibar overlay for Chrome. URL-first, keyboard-driven.",
+  "permissions": [
+    "activeTab",
+    "history",
+    "bookmarks",
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-omnibar": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Toggle Giant Omnibar"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

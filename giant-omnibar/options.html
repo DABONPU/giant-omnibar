@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Giant Omnibar – Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      background: #0f0f13;
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 48px 24px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #f0f0f0;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 40px;
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .field-label {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .field-label small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 2px;
+    }
+
+    select, input[type="text"] {
+      background: #1e1e24;
+      color: #e0e0e0;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: rgba(107, 175, 255, 0.5);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #6bafff;
+    }
+
+    /* ── Search engines table ──────────────────────────── */
+    .engines-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .engines-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .engines-table td {
+      padding: 8px 8px;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: middle;
+    }
+
+    .engines-table td input[type="text"] {
+      width: 100%;
+      padding: 4px 8px;
+      font-size: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #d0d0d0;
+    }
+
+    .engines-table td input[type="text"]:hover,
+    .engines-table td input[type="text"]:focus {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .engines-table .col-shortcut { width: 70px; }
+    .engines-table .col-name { width: 120px; }
+    .engines-table .col-template { flex: 1; }
+    .engines-table .col-enabled { width: 50px; text-align: center; }
+    .engines-table .col-actions { width: 40px; text-align: center; }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.3);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      border-radius: 4px;
+      transition: all 0.1s;
+    }
+
+    .btn-icon:hover {
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: rgba(107, 175, 255, 0.1);
+      color: #6bafff;
+      border: 1px solid rgba(107, 175, 255, 0.2);
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-add:hover {
+      background: rgba(107, 175, 255, 0.18);
+    }
+
+    /* ── Save toast ────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2a2a32;
+      color: #6bafff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: all 0.2s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Giant Omnibar</h1>
+    <p class="subtitle">Settings – changes are saved automatically</p>
+
+    <!-- Display settings -->
+    <div class="section">
+      <div class="section-title">Display</div>
+
+      <div class="field">
+        <span class="field-label">Title position</span>
+        <select id="titlePosition">
+          <option value="right">Right</option>
+          <option value="left">Left</option>
+          <option value="hidden">Hidden</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Candidate count</span>
+        <select id="candidateCount">
+          <option value="5">5</option>
+          <option value="7">7</option>
+          <option value="9">9</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Title max length</span>
+        <select id="titleMaxLength">
+          <option value="20">20</option>
+          <option value="40">40</option>
+          <option value="60">60</option>
+          <option value="unlimited">Unlimited</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Behavior settings -->
+    <div class="section">
+      <div class="section-title">Behavior</div>
+
+      <div class="field">
+        <span class="field-label">
+          Initial value on open
+          <small>What appears in the input when opened</small>
+        </span>
+        <select id="initialValue">
+          <option value="currentUrl">Current URL</option>
+          <option value="empty">Empty</option>
+          <option value="lastInput">Last input</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span class="field-label">History candidates</span>
+        <input type="checkbox" id="sourceHistory">
+      </div>
+
+      <div class="field">
+        <span class="field-label">Bookmark candidates</span>
+        <input type="checkbox" id="sourceBookmarks">
+      </div>
+
+      <div class="field">
+        <span class="field-label">Tab candidates</span>
+        <input type="checkbox" id="sourceTabs">
+      </div>
+    </div>
+
+    <!-- Search engines -->
+    <div class="section">
+      <div class="section-title">Search Engines</div>
+      <table class="engines-table">
+        <thead>
+          <tr>
+            <th class="col-shortcut">Shortcut</th>
+            <th class="col-name">Name</th>
+            <th>URL Template</th>
+            <th class="col-enabled">On</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="enginesBody"></tbody>
+      </table>
+      <button class="btn-add" id="addEngine">+ Add engine</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Settings saved</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
