@@ -55,6 +55,10 @@
     buildUI();
     isVisible = true;
     root.style.display = '';
+
+    const scaleMap = { small: 0.8, medium: 1, large: 1.25, xlarge: 1.5 };
+    root.style.setProperty('--go-scale', scaleMap[settings.uiSize] || 1);
+
     inputEl.value = initialValue;
     userTypedValue = initialValue;
     inputEl.focus();

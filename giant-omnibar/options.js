@@ -22,6 +22,7 @@
       candidateCount: 7,
       titleMaxLength: 40,
       initialValue: 'currentUrl',
+      uiSize: 'medium',
       sourceHistory: true,
       sourceBookmarks: true,
       sourceTabs: true,
@@ -40,6 +41,7 @@
     $('#titlePosition').value = settings.titlePosition;
     $('#candidateCount').value = String(settings.candidateCount);
     $('#titleMaxLength').value = String(settings.titleMaxLength === Infinity ? 'unlimited' : settings.titleMaxLength);
+    $('#uiSize').value = settings.uiSize || 'medium';
     $('#initialValue').value = settings.initialValue;
     $('#sourceHistory').checked = settings.sourceHistory;
     $('#sourceBookmarks').checked = settings.sourceBookmarks;
@@ -103,6 +105,10 @@
     $('#titleMaxLength').addEventListener('change', (e) => {
       const val = e.target.value;
       settings.titleMaxLength = val === 'unlimited' ? Infinity : parseInt(val, 10);
+      scheduleSave();
+    });
+    $('#uiSize').addEventListener('change', (e) => {
+      settings.uiSize = e.target.value;
       scheduleSave();
     });
     $('#initialValue').addEventListener('change', (e) => {
