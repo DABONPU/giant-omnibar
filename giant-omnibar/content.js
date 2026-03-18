@@ -129,6 +129,15 @@
     });
     inputEl.addEventListener('keydown', onKeyDown);
 
+    // Capture-phase Escape to close even when the page intercepts keydown
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isVisible) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    }, true);
+
     document.body.appendChild(root);
   }
 
